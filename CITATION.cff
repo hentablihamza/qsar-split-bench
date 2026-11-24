@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: qsar-split-bench
+message: If you use this software, please cite it using the metadata below.
+type: software
+authors:
+  - family-names: Hentabli
+    given-names: Hamza
+repository-code: https://github.com/hentablihamza/qsar-split-bench
+url: https://github.com/hentablihamza/qsar-split-bench
+abstract: >
+  Benchmark random, Bemis–Murcko scaffold, Taylor–Butina cluster, and
+  chronological time splits side by side for QSAR and machine-learning
+  drug discovery. Reports model performance, test-to-train nearest-neighbour
+  Tanimoto similarity, scaffold overlap, and the optimism gap between a
+  random split and structure-aware splits.
+keywords:
+  - cheminformatics
+  - drug discovery
+  - QSAR
+  - RDKit
+  - machine learning
+  - scaffold split
+  - benchmark
+version: 0.1.0
+date-released: "2026-11-24"
