@@ -4,9 +4,9 @@
 distribution of the Delaney ESOL aqueous solubility set:
 
 - 1,128 compounds
-- `compound_id` — source `Compound ID`
-- `smiles` — source `smiles` (values unchanged)
-- `logS` — source `measured log solubility in mols per litre`,
+- `compound_id`, source `Compound ID`
+- `smiles`, source `smiles` (values unchanged)
+- `logS`, source `measured log solubility in mols per litre`,
   experimental aqueous solubility as log10(mol/L) (values unchanged)
 
 No measurements were invented, averaged, or otherwise altered.
