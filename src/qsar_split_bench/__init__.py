@@ -1,4 +1,4 @@
-"""qsar-split-bench: honest train/test splits and leakage diagnostics for QSAR."""
+"""qsar-split-bench: train/test splits and leakage diagnostics for QSAR."""
 
 from qsar_split_bench.version import __version__
 from rdkit import rdBase
