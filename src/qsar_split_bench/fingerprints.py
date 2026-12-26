@@ -20,7 +20,7 @@ def smiles_to_mols(
 ) -> list[Chem.Mol | None]:
     """Parse SMILES into RDKit molecules, preserving input order.
 
-    Invalid or empty SMILES become ``None`` (never silently skipped), so
+    Invalid or empty SMILES become ``None`` rather than being dropped, so
     callers can align fingerprints and labels with the original rows.
     """
     mols: list[Chem.Mol | None] = []
@@ -56,7 +56,7 @@ def morgan_fingerprints(
 
     Uses :func:`rdFingerprintGenerator.GetMorganGenerator` (no deprecated
     ``GetMorganFingerprintAsBitVect`` API). Invalid molecules get an all-zero
-    row; ``np.isnan`` is never used as a fingerprint value.
+    row.
 
     Parameters
     ----------
@@ -146,7 +146,7 @@ def condensed_tanimoto_distances(fps: np.ndarray) -> np.ndarray:
     # i > j
     i, j = np.triu_indices(n, k=1)
     # Butina expects row-wise i=1..n-1, j=0..i-1, which is the lower triangle
-    # in row-major order — equivalent to iterating i then j < i.
+    # in row-major order, equivalent to iterating i then j < i.
     dists = []
     for row in range(1, n):
         dists.append(1.0 - sim[row, :row])
