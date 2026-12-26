@@ -9,7 +9,7 @@ distribution of the Delaney ESOL aqueous solubility set:
 - `logS`, source `measured log solubility in mols per litre`,
   experimental aqueous solubility as log10(mol/L) (values unchanged)
 
-No measurements were invented, averaged, or otherwise altered.
+The solubility values were copied from the source file without averaging or other changes.
 
 **Source file:**
 https://raw.githubusercontent.com/deepchem/deepchem/master/datasets/delaney-processed.csv
