@@ -80,7 +80,7 @@ def plot_split_comparison(
 
     The left panel shows the primary metric (default $R^2$ or ROC-AUC) for
     each splitter. The right panel shows the distribution of nearest-neighbour
-    Tanimoto similarities between every test molecule and the training set —
+    Tanimoto similarities between every test molecule and the training set,
     the visual signature of analogue leakage in a random split.
 
     If ``output`` is given the figure is saved and the axes are closed;
