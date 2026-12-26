@@ -106,7 +106,7 @@ def _greedy_group_split(
     Groups are considered in descending size, then by key, for determinism.
     The largest groups fill the training set first until the train cutoff is
     reached; remaining groups go to the test set. A group that would overflow
-    the train cutoff is never split — it is placed in test.
+    the train cutoff is never split; it is placed in test.
     """
     test_size = _validate_test_size(test_size)
     train_cutoff = int(np.floor((1.0 - test_size) * n_total))
@@ -129,7 +129,7 @@ def _greedy_group_split(
 
     # If greedy placement left one side empty (e.g. a single giant group),
     # fall back to moving the smallest opposite group so both sides are non-empty
-    # only when that would not break the "whole group" contract — i.e. we never
+    # only when that would not break the "whole group" contract, i.e. we never
     # split a group. If every molecule shares one group, the test set may end
     # up containing that whole group; callers should inspect metadata.
     if not test and train:
