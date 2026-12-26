@@ -222,7 +222,7 @@ def _takeaway(result: BenchmarkResult) -> str:
         body += " Analog overlap: " + "; ".join(leak_bits) + "."
     body += (
         " If a paper reports only a random split, this is the kind of optimistic "
-        "bias to look for — a scaffold or cluster split is the more honest estimate "
+        "bias to look for. A scaffold or cluster split gives a more realistic estimate "
         "of performance on unseen chemotypes."
     )
     return body
