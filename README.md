@@ -5,11 +5,11 @@
 [![CI](https://github.com/hentablihamza/qsar-split-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/hentablihamza/qsar-split-bench/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org)
 
-A random 80/20 split is the default in too many QSAR papers — and it is often the most optimistic one. Close analogues of test compounds leak into the training set, test-set scaffolds are not actually unseen, and reported R² or ROC-AUC overstates how the model will do on a new chemotype. `qsar-split-bench` runs the same fingerprints and the same models across **random**, **Bemis–Murcko scaffold**, **Taylor–Butina cluster**, and (when a date column is available) **chronological time** splits, then reports the **optimism gap** together with test-to-train nearest-neighbour Tanimoto similarity and scaffold overlap.
+A random 80/20 split is the default in too many QSAR papers, and it is often the most optimistic one. Close analogues of test compounds leak into the training set, test-set scaffolds are not actually unseen, and reported R² or ROC-AUC overstates how the model will do on a new chemotype. `qsar-split-bench` runs the same fingerprints and the same models across **random**, **Bemis–Murcko scaffold**, **Taylor–Butina cluster**, and (when a date column is available) **chronological time** splits, then reports the **optimism gap** together with test-to-train nearest-neighbour Tanimoto similarity and scaffold overlap.
 
-It is aimed at drug-discovery researchers and Ph.D. students who want an honest, citable evaluation protocol — not a leaderboard score from a leaked test set.
+It is aimed at drug-discovery researchers and Ph.D. students who want a careful, citable evaluation protocol rather than a leaderboard score from a leaked test set.
 
-## Why this matters
+## Why the choice of split matters
 
 - Random splits put lookalike molecules on both sides of the train/test cut. A model can appear accurate by memorizing a series rather than learning a general SAR (see Wu et al., *Chem. Sci.* 2018, MoleculeNet).
 - Bemis–Murcko scaffold splits keep every scaffold entirely in train or entirely in test, which is a stricter check of performance on unseen chemotypes (Bemis & Murcko, *J. Med. Chem.* 1996).
@@ -124,7 +124,7 @@ Running the command above (Morgan radius 2, 2048 bits, Random Forest and Ridge, 
 | Bemis–Murcko scaffold | 0.451 | 0.429 | 11.1% | 2.7% | 0.0% |
 | Butina cluster | 0.439 | 0.457 | 1.8% | 0.0% | 23.2% |
 
-**Takeaway.** A random split overestimated Random Forest R² by **0.137** relative to the scaffold split (0.669 vs 0.532) and by **0.083** relative to the Butina cluster split (0.669 vs 0.586). Under a random split, the median test molecule had a nearest training neighbour at Tanimoto 0.55, and 21% of test molecules had a neighbour at ≥ 0.70. The scaffold split brings that overlap to zero unique scaffolds, and the cluster split leaves only 1.8% of test molecules with a ≥ 0.70 neighbour. If your paper reports only a random-split R² on a set like this, that is the kind of optimistic bias to look for.
+**Takeaway.** A random split overestimated Random Forest R² by **0.137** relative to the scaffold split (0.669 vs 0.532) and by **0.083** relative to the Butina cluster split (0.669 vs 0.586). Under a random split, the median test molecule had a nearest training neighbour at Tanimoto 0.55, and 21% of test molecules had a neighbour at ≥ 0.70. The scaffold split brings the scaffold overlap down to zero, and the cluster split leaves only 1.8% of test molecules with a ≥ 0.70 neighbour. If your paper reports only a random-split R² on a set like this, that is the kind of optimistic bias to look for.
 
 ## Splitters, in brief
 
