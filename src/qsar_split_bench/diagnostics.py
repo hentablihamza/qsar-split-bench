@@ -106,14 +106,14 @@ def diagnose_split(
 ) -> SplitDiagnostics:
     """Compute nearest-neighbor, scaffold-overlap, and target-shift diagnostics.
 
-    * ``nn_tanimoto_*`` — for every test molecule, the maximum Morgan Tanimoto
+    * ``nn_tanimoto_*``: for every test molecule, the maximum Morgan Tanimoto
       similarity to any training molecule (the usual analogue-leakage probe).
-    * ``frac_nn_ge_07`` / ``frac_nn_ge_085`` — fraction of the test set whose
+    * ``frac_nn_ge_07`` / ``frac_nn_ge_085``: fraction of the test set whose
       nearest training neighbour is at least that similar.
-    * ``scaffold_overlap_frac`` — fraction of *unique* test Bemis–Murcko
+    * ``scaffold_overlap_frac``: fraction of *unique* test Bemis–Murcko
       scaffolds that also appear in train (0 by construction for
       ``scaffold_split``).
-    * ``scaffold_mol_overlap_frac`` — fraction of *test molecules* whose
+    * ``scaffold_mol_overlap_frac``: fraction of *test molecules* whose
       scaffold appears in train.
     * Target mean/std on each side plus a two-sample KS statistic.
     """
